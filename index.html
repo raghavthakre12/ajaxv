@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AJAX Search Suggestion</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    #searchBox {
+      width: 300px;
+      padding: 8px;
+      font-size: 1em;
+    }
+    #suggestions {
+      border: 1px solid #ccc;
+      max-width: 300px;
+      margin-top: 5px;
+      background: #fff;
+      position: absolute;
+      z-index: 1000;
+    }
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+    }
+    #suggestions div:hover {
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+  <h2>Search with Suggestions</h2>
+  <input type="text" id="searchBox" placeholder="Type to search...">
+  <div id="suggestions"></div>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    $(document).ready(function(){
+      $("#searchBox").on("keyup", function(){
+        let query = $(this).val();
+
+        if(query.length > 1){
+          $.ajax({
+            url: "search.php",   // Backend script
